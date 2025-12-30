@@ -1,0 +1,125 @@
+<nav>
+  <div class="nav-content">
+    <h1>🏪 {{ currentUser?.nomMagasin || 'Hanout' }}</h1>
+    <div class="nav-links">
+      <a routerLink="/dashboard">Tableau de bord</a>
+      <a routerLink="/products">Produits</a>
+      <a routerLink="/stock">Stock</a>
+      <a routerLink="/sales">Ventes</a>
+      <a (click)="logout()" style="cursor: pointer;">Déconnexion</a>
+    </div>
+  </div>
+</nav>
+
+<div class="container">
+  <h2 style="margin: 30px 0 20px;">📊 Gestion du Stock</h2>
+
+  <div class="stats-grid">
+    <div class="stat-card">
+      <div class="stat-number">{{ stats?.total || 0 }}</div>
+      <div class="stat-label">Total produits</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-number" style="color: #27ae60;">{{ stats?.disponible || 0 }}</div>
+      <div class="stat-label">Stock disponible</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-number" style="color: #f39c12;">{{ stats?.stockFaible || 0 }}</div>
+      <div class="stat-label">⚠️ Stock faible</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-number" style="color: #e74c3c;">{{ stats?.rupture || 0 }}</div>
+      <div class="stat-label">❌ Rupture</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">✅ Produits disponibles</div>
+    
+    <div *ngIf="loading" class="loading">Chargement...</div>
+
+    <div *ngIf="!loading && availableProducts.length === 0" class="empty-state">
+      <p>Aucun produit en stock suffisant</p>
+    </div>
+
+    <table *ngIf="!loading && availableProducts.length > 0">
+      <thead>
+        <tr>
+          <th>Produit</th>
+          <th>Prix (DH)</th>
+          <th>Quantité</th>
+          <th>Statut</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let product of availableProducts">
+          <td style="font-weight: 600;">{{ product.nom }}</td>
+          <td>{{ product.prix }} DH</td>
+          <td>{{ product.quantite }}</td>
+          <td>
+            <span class="badge badge-success">{{ product.statut }}</span>
+          </td>
+          <td>
+            <button
+              class="btn btn-secondary"
+              style="padding: 8px 16px; min-width: auto;"
+              [routerLink]="['/products', product.id, 'edit']"
+            >
+              ✏️ Modifier
+            </button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card" *ngIf="lowStockProducts.length > 0">
+    <div class="card-header" style="color: #f39c12;">
+      ⚠️ Produits en stock faible ({{ lowStockProducts.length }})
+    </div>
+    
+    <table>
+      <thead>
+        <tr>
+          <th>Produit</th>
+          <th>Prix (DH)</th>
+          <th>Quantité restante</th>
+          <th>Statut</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let product of lowStockProducts" style="background-color: #fff3cd;">
+          <td style="font-weight: 600;">{{ product.nom }}</td>
+          <td>{{ product.prix }} DH</td>
+          <td style="color: #f39c12; font-weight: 700;">{{ product.quantite }}</td>
+          <td>
+            <span class="badge" [ngClass]="{
+              'badge-warning': product.statut === 'Stock faible',
+              'badge-danger': product.statut === 'Rupture'
+            }">
+              {{ product.statut }}
+            </span>
+          </td>
+          <td>
+            <button
+              class="btn btn-primary"
+              style="padding: 8px 16px; min-width: auto;"
+              [routerLink]="['/products', product.id, 'edit']"
+            >
+              📦 Réapprovisionner
+            </button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card" *ngIf="!loading && lowStockProducts.length === 0 && availableProducts.length > 0">
+    <div class="success-message">
+      ✅ Parfait ! Tous vos produits ont un stock suffisant.
+    </div>
+  </div>
+</div>
+

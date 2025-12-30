@@ -1,0 +1,11 @@
+ma\hanout\sales\dto\SaleResponse.class
+ma\hanout\sales\SalesServiceApplication.class
+ma\hanout\sales\dto\SaleRequest.class
+ma\hanout\sales\client\ProductClient.class
+ma\hanout\sales\dto\SalesStats.class
+ma\hanout\sales\controller\SalesController.class
+ma\hanout\sales\service\SalesService.class
+ma\hanout\sales\client\ProductDto.class
+ma\hanout\sales\repository\SaleRepository.class
+ma\hanout\sales\entity\Sale.class
+ma\hanout\sales\controller\SalesController$ErrorResponse.class

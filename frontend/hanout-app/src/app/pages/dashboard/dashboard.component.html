@@ -1,0 +1,101 @@
+<nav>
+  <div class="nav-content">
+    <h1>🏪 {{ currentUser?.nomMagasin || 'Hanout' }}</h1>
+    <div class="nav-links">
+      <a routerLink="/dashboard">Tableau de bord</a>
+      <a routerLink="/products">Produits</a>
+      <a routerLink="/stock">Stock</a>
+      <a routerLink="/sales">Ventes</a>
+      <a (click)="logout()" style="cursor: pointer;">Déconnexion</a>
+    </div>
+  </div>
+</nav>
+
+<div class="container">
+  <h2 style="margin: 30px 0 20px;">📊 Tableau de bord</h2>
+
+  <div class="stats-grid">
+    <div class="stat-card">
+      <div class="stat-number">{{ stats?.total || 0 }}</div>
+      <div class="stat-label">Total produits</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-number" style="color: #27ae60;">{{ stats?.disponible || 0 }}</div>
+      <div class="stat-label">Disponibles</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-number" style="color: #f39c12;">{{ stats?.stockFaible || 0 }}</div>
+      <div class="stat-label">Stock faible</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-number" style="color: #e74c3c;">{{ stats?.rupture || 0 }}</div>
+      <div class="stat-label">Rupture</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">⚡ Actions rapides</div>
+    <div class="btn-group">
+      <button class="btn btn-primary" routerLink="/products/new">
+        ➕ Ajouter un produit
+      </button>
+      <button class="btn btn-secondary" routerLink="/products">
+        📦 Voir tous les produits
+      </button>
+      <button class="btn btn-secondary" routerLink="/stock">
+        📊 Gérer le stock
+      </button>
+      <button class="btn btn-secondary" routerLink="/sales">
+        💰 Voir les ventes
+      </button>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">🆕 Produits récents</div>
+    
+    <div *ngIf="loading" class="loading">Chargement...</div>
+
+    <div *ngIf="!loading && recentProducts.length === 0" class="empty-state">
+      <div class="icon">📦</div>
+      <p>Aucun produit pour le moment</p>
+      <button class="btn btn-primary mt-20" routerLink="/products/new">
+        Ajouter votre premier produit
+      </button>
+    </div>
+
+    <table *ngIf="!loading && recentProducts.length > 0">
+      <thead>
+        <tr>
+          <th>Produit</th>
+          <th>Prix (DH)</th>
+          <th>Quantité</th>
+          <th>Statut</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let product of recentProducts">
+          <td style="font-weight: 600;">{{ product.nom }}</td>
+          <td>{{ product.prix }} DH</td>
+          <td>{{ product.quantite }}</td>
+          <td>
+            <span class="badge" [ngClass]="{
+              'badge-success': product.statut === 'Disponible',
+              'badge-warning': product.statut === 'Stock faible',
+              'badge-danger': product.statut === 'Rupture'
+            }">
+              {{ product.statut }}
+            </span>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div *ngIf="recentProducts.length > 0" class="text-center mt-20">
+      <a routerLink="/products" class="btn btn-secondary">
+        Voir tous les produits
+      </a>
+    </div>
+  </div>
+</div>
+

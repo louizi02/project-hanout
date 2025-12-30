@@ -1,0 +1,62 @@
+<!-- Login Page Template -->
+<div class="container-small">
+  <div class="card" style="margin-top: 80px;">
+    <div class="card-header text-center">
+      🏪 Connexion Hanout
+    </div>
+
+    <!-- Error Message -->
+    <div *ngIf="errorMessage" class="error-message">
+      {{ errorMessage }}
+    </div>
+
+    <!-- Login Form -->
+    <form (ngSubmit)="onSubmit()">
+      <!-- Email Field -->
+      <div class="form-group">
+        <label for="email">Email</label>
+        <input
+          type="email"
+          id="email"
+          name="email"
+          [(ngModel)]="loginData.email"
+          required
+          placeholder="votre@email.com"
+        >
+      </div>
+
+      <!-- Password Field -->
+      <div class="form-group">
+        <label for="password">Mot de passe</label>
+        <input
+          type="password"
+          id="password"
+          name="password"
+          [(ngModel)]="loginData.motDePasse"
+          required
+          placeholder="••••••••"
+        >
+      </div>
+
+      <!-- Submit Button -->
+      <button
+        type="submit"
+        class="btn btn-primary btn-full"
+        [disabled]="loading"
+      >
+        {{ loading ? 'Connexion...' : 'Se connecter' }}
+      </button>
+    </form>
+
+    <!-- Register Link -->
+    <div class="text-center mt-20">
+      <p style="color: #7f8c8d;">
+        Vous n'avez pas de compte ?
+        <a routerLink="/register" style="color: #2c7a4f; font-weight: 600;">
+          Inscrivez-vous
+        </a>
+      </p>
+    </div>
+  </div>
+</div>
+

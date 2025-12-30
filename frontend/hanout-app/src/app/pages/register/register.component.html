@@ -1,0 +1,80 @@
+<div class="container-small">
+  <div class="card" style="margin-top: 50px;">
+    <div class="card-header text-center">
+      🏪 Inscription Hanout
+    </div>
+
+    <div *ngIf="errorMessage" class="error-message">
+      {{ errorMessage }}
+    </div>
+
+    <form (ngSubmit)="onSubmit()">
+      <div class="form-group">
+        <label for="nomMagasin">Nom du magasin</label>
+        <input
+          type="text"
+          id="nomMagasin"
+          name="nomMagasin"
+          [(ngModel)]="registerData.nomMagasin"
+          required
+          placeholder="Ex: Hanout Derb Omar"
+        >
+      </div>
+
+      <div class="form-group">
+        <label for="nomProprietaire">Nom du propriétaire</label>
+        <input
+          type="text"
+          id="nomProprietaire"
+          name="nomProprietaire"
+          [(ngModel)]="registerData.nomProprietaire"
+          required
+          placeholder="Ex: Mohammed Alami"
+        >
+      </div>
+
+      <div class="form-group">
+        <label for="email">Email</label>
+        <input
+          type="email"
+          id="email"
+          name="email"
+          [(ngModel)]="registerData.email"
+          required
+          placeholder="votre@email.com"
+        >
+      </div>
+
+      <div class="form-group">
+        <label for="password">Mot de passe</label>
+        <input
+          type="password"
+          id="password"
+          name="password"
+          [(ngModel)]="registerData.motDePasse"
+          required
+          placeholder="Minimum 6 caractères"
+          minlength="6"
+        >
+      </div>
+
+      <button
+        type="submit"
+        class="btn btn-primary btn-full"
+        [disabled]="loading"
+      >
+        {{ loading ? 'Inscription...' : 'S\'inscrire' }}
+      </button>
+    </form>
+
+    <div class="text-center mt-20">
+      <p style="color: #7f8c8d;">
+        Vous avez déjà un compte ?
+        <a routerLink="/login" style="color: #2c7a4f; font-weight: 600;">
+          Connectez-vous
+        </a>
+      </p>
+    </div>
+  </div>
+</div>
+

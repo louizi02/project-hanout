@@ -1,0 +1,83 @@
+<nav>
+  <div class="nav-content">
+    <h1>🏪 {{ currentUser?.nomMagasin || 'Hanout' }}</h1>
+    <div class="nav-links">
+      <a routerLink="/dashboard">Tableau de bord</a>
+      <a routerLink="/products">Produits</a>
+      <a routerLink="/stock">Stock</a>
+      <a routerLink="/sales">Ventes</a>
+      <a (click)="logout()" style="cursor: pointer;">Déconnexion</a>
+    </div>
+  </div>
+</nav>
+
+<div class="container">
+  <div class="flex-between" style="margin: 30px 0 20px;">
+    <h2>📦 Mes Produits ({{ products.length }})</h2>
+    <button class="btn btn-primary" routerLink="/products/new">
+      ➕ Nouveau produit
+    </button>
+  </div>
+
+  <div *ngIf="loading" class="loading">Chargement...</div>
+
+  <div *ngIf="!loading && products.length === 0" class="card">
+    <div class="empty-state">
+      <div class="icon">📦</div>
+      <h3>Aucun produit</h3>
+      <p>Commencez par ajouter votre premier produit</p>
+      <button class="btn btn-primary mt-20" routerLink="/products/new">
+        ➕ Ajouter un produit
+      </button>
+    </div>
+  </div>
+
+  <div *ngIf="!loading && products.length > 0" class="card">
+    <table>
+      <thead>
+        <tr>
+          <th>Produit</th>
+          <th>Prix (DH)</th>
+          <th>Quantité</th>
+          <th>Statut</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let product of products">
+          <td style="font-weight: 600;">{{ product.nom }}</td>
+          <td>{{ product.prix }} DH</td>
+          <td>{{ product.quantite }}</td>
+          <td>
+            <span class="badge" [ngClass]="{
+              'badge-success': product.statut === 'Disponible',
+              'badge-warning': product.statut === 'Stock faible',
+              'badge-danger': product.statut === 'Rupture'
+            }">
+              {{ product.statut }}
+            </span>
+          </td>
+          <td>
+            <div class="btn-group">
+              <button
+                class="btn btn-secondary"
+                style="padding: 8px 16px; min-width: auto;"
+                [routerLink]="['/products', product.id, 'edit']"
+              >
+                ✏️ Modifier
+              </button>
+              <button
+                class="btn btn-danger"
+                style="padding: 8px 16px; min-width: auto;"
+                (click)="deleteProduct(product)"
+              >
+                🗑️ Supprimer
+              </button>
+            </div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
